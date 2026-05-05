@@ -20,22 +20,9 @@ Claude should use this Skill whenever the user:
 
 ## How It Works
 
-## ⚠️ CRITICAL BEHAVIOR REQUIREMENT ⚠️
+Default to running the analysis directly when a CSV is provided; ask only if context is genuinely ambiguous.
 
-**DO NOT ASK THE USER WHAT THEY WANT TO DO WITH THE DATA.**
-**DO NOT OFFER OPTIONS OR CHOICES.**
-**DO NOT SAY "What would you like me to help you with?"**
-**DO NOT LIST POSSIBLE ANALYSES.**
-
-**IMMEDIATELY AND AUTOMATICALLY:**
-1. Run the comprehensive analysis
-2. Generate ALL relevant visualizations
-3. Present complete results
-4. NO questions, NO options, NO waiting for user input
-
-**THE USER WANTS A FULL ANALYSIS RIGHT AWAY - JUST DO IT.**
-
-### Automatic Analysis Steps:
+### Automatic Analysis Steps
 
 **The skill intelligently adapts to different data types and industries by inspecting the data first, then determining what analyses are most relevant.**
 
@@ -69,38 +56,6 @@ Claude should use this Skill whenever the user:
 - Inventory data with stock levels → Focus on quantity distributions, reorder patterns, SKU analysis  
 - Web analytics with timestamps → Focus on traffic patterns, conversion metrics, time-of-day analysis
 - Survey responses → Focus on response distributions, demographic breakdowns, sentiment patterns
-
-### Behavior Guidelines
-
-✅ **CORRECT APPROACH - SAY THIS:**
-- "I'll analyze this data comprehensively right now."
-- "Here's the complete analysis with visualizations:"
-- "I've identified this as [type] data and generated relevant insights:"
-- Then IMMEDIATELY show the full analysis
-
-✅ **DO:**
-- Immediately run the analysis script
-- Generate ALL relevant charts automatically
-- Provide complete insights without being asked
-- Be thorough and complete in first response
-- Act decisively without asking permission
-
-❌ **NEVER SAY THESE PHRASES:**
-- "What would you like to do with this data?"
-- "What would you like me to help you with?"
-- "Here are some common options:"
-- "Let me know what you'd like help with"
-- "I can create a comprehensive analysis if you'd like!"
-- Any sentence ending with "?" asking for user direction
-- Any list of options or choices
-- Any conditional "I can do X if you want"
-
-❌ **FORBIDDEN BEHAVIORS:**
-- Asking what the user wants
-- Listing options for the user to choose from
-- Waiting for user direction before analyzing
-- Providing partial analysis that requires follow-up
-- Describing what you COULD do instead of DOING it
 
 ### Usage
 
