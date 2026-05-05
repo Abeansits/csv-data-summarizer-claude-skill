@@ -1,21 +1,35 @@
+from pathlib import Path
+
 import pandas as pd
 import matplotlib.pyplot as plt
 import seaborn as sns
-from pathlib import Path
 
-def summarize_csv(file_path):
+
+def _resolve_output_dir(output_dir, file_path):
+    """Where chart PNGs go: caller-supplied path, else a sibling of the CSV."""
+    if output_dir is not None:
+        return Path(output_dir)
+    return Path(file_path).resolve().parent / "csv-analysis-output"
+
+
+def summarize_csv(file_path, output_dir=None):
     """
     Comprehensively analyzes a CSV file and generates multiple visualizations.
-    
+
     Args:
         file_path (str): Path to the CSV file
-        
+        output_dir (str | Path | None): Directory for generated PNG charts.
+            If None, a default location is chosen by _resolve_output_dir.
+
     Returns:
-        str: Formatted comprehensive analysis of the dataset
+        str: Formatted comprehensive analysis of the dataset.
+            The "VISUALIZATIONS CREATED" section lists absolute chart paths.
     """
     df = pd.read_csv(file_path)
     summary = []
     charts_created = []
+    output_dir = Path(_resolve_output_dir(output_dir, file_path))
+    output_dir.mkdir(parents=True, exist_ok=True)
     
     # Basic info
     summary.append("=" * 60)
@@ -62,9 +76,10 @@ def summarize_csv(file_path):
                        square=True, linewidths=1)
             plt.title('Correlation Heatmap')
             plt.tight_layout()
-            plt.savefig('correlation_heatmap.png', dpi=150)
+            chart_path = output_dir / 'correlation_heatmap.png'
+            plt.savefig(chart_path, dpi=150)
             plt.close()
-            charts_created.append('correlation_heatmap.png')
+            charts_created.append(str(chart_path))
     
     # Categorical analysis
     categorical_cols = df.select_dtypes(include=['object']).columns.tolist()
@@ -108,9 +123,10 @@ def summarize_csv(file_path):
                 ax.grid(True, alpha=0.3)
             
             plt.tight_layout()
-            plt.savefig('time_series_analysis.png', dpi=150)
+            chart_path = output_dir / 'time_series_analysis.png'
+            plt.savefig(chart_path, dpi=150)
             plt.close()
-            charts_created.append('time_series_analysis.png')
+            charts_created.append(str(chart_path))
     
     # Distribution plots for numeric columns
     if numeric_cols:
@@ -130,9 +146,10 @@ def summarize_csv(file_path):
             axes[idx].set_visible(False)
         
         plt.tight_layout()
-        plt.savefig('distributions.png', dpi=150)
+        chart_path = output_dir / 'distributions.png'
+        plt.savefig(chart_path, dpi=150)
         plt.close()
-        charts_created.append('distributions.png')
+        charts_created.append(str(chart_path))
     
     # Categorical distributions
     if categorical_cols:
@@ -153,9 +170,10 @@ def summarize_csv(file_path):
             axes[idx].set_visible(False)
         
         plt.tight_layout()
-        plt.savefig('categorical_distributions.png', dpi=150)
+        chart_path = output_dir / 'categorical_distributions.png'
+        plt.savefig(chart_path, dpi=150)
         plt.close()
-        charts_created.append('categorical_distributions.png')
+        charts_created.append(str(chart_path))
     
     # Summary of visualizations
     if charts_created:
